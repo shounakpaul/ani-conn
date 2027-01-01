@@ -11,7 +11,7 @@ import { c, errorMessage, randomToken, runtimeDir } from "./util";
  */
 export async function runUpdate(): Promise<number> {
   const appRoot = path.resolve(import.meta.dir, "..");
-  const repo = process.env.ANI_CONN_REPO || "shounakpaul/ani-conn-cli";
+  const repo = process.env.ANI_CONN_REPO || "shounakpaul/ani-conn";
   const branch = process.env.ANI_CONN_BRANCH || "main";
   const installUrlOverride = process.env.ANI_CONN_INSTALL_URL;
   const isGitCheckout = fs.existsSync(path.join(appRoot, ".git"));

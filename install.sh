@@ -1,10 +1,10 @@
 #!/bin/sh
 # ani-conn installer for Linux
 #
-#   curl -fsSL https://raw.githubusercontent.com/shounakpaul/ani-conn-cli/main/install.sh | sh
+#   curl -fsSL https://raw.githubusercontent.com/shounakpaul/ani-conn/main/install.sh | sh
 #
 # Optional environment overrides:
-#   ANI_CONN_REPO       GitHub repo (default: shounakpaul/ani-conn-cli)
+#   ANI_CONN_REPO       GitHub repo (default: shounakpaul/ani-conn)
 #   ANI_CONN_BRANCH     Branch to install (default: main)
 #   ANI_CONN_DIR        Install directory (default: ~/.local/share/ani-conn)
 #   ANI_CONN_BIN_DIR    Command directory (default: ~/.local/bin)
@@ -13,7 +13,7 @@
 
 set -eu
 
-REPO="${ANI_CONN_REPO:-shounakpaul/ani-conn-cli}"
+REPO="${ANI_CONN_REPO:-shounakpaul/ani-conn}"
 BRANCH="${ANI_CONN_BRANCH:-main}"
 INSTALL_DIR="${ANI_CONN_DIR:-${XDG_DATA_HOME:-$HOME/.local/share}/ani-conn}"
 BIN_DIR="${ANI_CONN_BIN_DIR:-$HOME/.local/bin}"

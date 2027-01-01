@@ -16,7 +16,7 @@ The host runs `ani-cli` as usual. Every episode the host starts is launched on a
 ## Install (Linux)
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/shounakpaul/ani-conn-cli/main/install.sh | sh
+curl -fsSL https://raw.githubusercontent.com/shounakpaul/ani-conn/main/install.sh | sh
 ```
 
 The installer:
@@ -33,7 +33,7 @@ After it finishes, open a new terminal (or source your shell config) and run `an
 ### Install from a clone
 
 ```bash
-git clone https://github.com/shounakpaul/ani-conn-cli.git
+git clone https://github.com/shounakpaul/ani-conn.git
 cd ani-conn-cli
 sh install.sh
 ```

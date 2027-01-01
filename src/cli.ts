@@ -38,7 +38,7 @@ async function main(): Promise<number> {
     return 0;
   }
   if (first === "-v" || first === "--version") {
-    console.log("ani-conn 0.2.1");
+    console.log("ani-conn 0.2.2");
     return 0;
   }
   if (first === "-U" || first === "--update" || first === "update") {
