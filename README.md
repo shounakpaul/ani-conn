@@ -80,11 +80,25 @@ The first run creates an OpenTunnel identity for the `ani-conn` profile and may 
 
 Press `Ctrl-C` (or close the terminal) to leave the session.
 
+### Update
+
+```bash
+ani-conn -U
+# or
+ani-conn --update
+```
+
+- **Installed with `install.sh`**: downloads the latest installer and updates ani-conn (and its dependencies) in place.
+- **Running from a git checkout**: runs `git pull --ff-only` and `bun install`.
+
+Restart `ani-conn` after updating to use the new version.
+
 ### Non-interactive commands
 
 ```bash
 ani-conn create [ani-cli args...]   # create a session and launch ani-cli
 ani-conn join [code]                # join a session (prompts for the code if omitted)
+ani-conn -U, --update               # update ani-conn to the latest version
 ```
 
 ## How it works
@@ -114,8 +128,9 @@ ani-conn
 | `ANI_CONN_OPENTUNNEL_PROFILE` | `ani-conn` | OpenTunnel profile/identity used by the host. |
 | `ANI_CONN_NTFY_URL` | `https://ntfy.sh` | Rendezvous (ntfy-compatible) base URL. |
 | `ANI_CONN_DEBUG` | unset | Set to `1` to write debug logs to `~/.local/state/ani-conn/debug.log`. |
+| `ANI_CONN_INSTALL_URL` | derived from repo/branch | Installer script URL used by `ani-conn -U` (useful for forks or testing). |
 
-Installer-only overrides: `ANI_CONN_REPO`, `ANI_CONN_BRANCH`, `ANI_CONN_DIR`, `ANI_CONN_BIN_DIR`, `ANI_CONN_SRC_DIR`, `ANI_CLI_URL`.
+Installer-only overrides: `ANI_CONN_REPO`, `ANI_CONN_BRANCH`, `ANI_CONN_DIR`, `ANI_CONN_BIN_DIR`, `ANI_CONN_SRC_DIR`, `ANI_CLI_URL`. `ANI_CONN_REPO` and `ANI_CONN_BRANCH` are also used by `ani-conn -U`.
 
 Errors are appended to `~/.local/state/ani-conn/error.log`.
 
@@ -127,6 +142,7 @@ Errors are appended to `~/.local/state/ani-conn/error.log`.
 - **Stuck on "Opening OpenTunnel..."** — the first OpenTunnel setup can take a few seconds; check your network connection.
 - **`No active session found`** — the code is wrong, the host ended the session, or the host's announcement expired.
 - **Debug logs** — run with `ANI_CONN_DEBUG=1 ani-conn` and inspect `~/.local/state/ani-conn/debug.log` / `error.log`.
+- **Update fails** — check that the repository/install URL is reachable. For forks or local testing, set `ANI_CONN_INSTALL_URL` to your `install.sh` URL or path.
 
 ## Notes and limitations
 
@@ -155,6 +171,7 @@ src/mpv.ts         mpv JSON IPC controller
 src/player.ts      ANI_CLI_PLAYER wrapper
 src/rendezvous.ts  5-digit code <-> tunnel URL via ntfy
 src/tunnel.ts      OpenTunnel SDK wrapper
+src/update.ts      self-update via install.sh or git pull
 src/util.ts        paths, colors, logging helpers
 install.sh         Linux single-command installer
 ```

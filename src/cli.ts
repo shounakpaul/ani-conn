@@ -2,6 +2,7 @@
 import { createInterface, type Interface } from "node:readline/promises";
 import { runHost } from "./host";
 import { runJoin } from "./join";
+import { runUpdate } from "./update";
 import { c } from "./util";
 
 async function ask(rl: Interface, question: string): Promise<string | null> {
@@ -19,6 +20,7 @@ Usage:
   ani-conn                            Interactive menu (create or join a session)
   ani-conn create [ani-cli args...]   Create a session and start ani-cli
   ani-conn join [code]                Join a session with a 5-digit code
+  ani-conn -U, --update               Update ani-conn to the latest version
 
 Environment:
   ANI_CONN_MPV                    mpv binary to use (default: mpv)
@@ -36,8 +38,11 @@ async function main(): Promise<number> {
     return 0;
   }
   if (first === "-v" || first === "--version") {
-    console.log("ani-conn 0.1.0");
+    console.log("ani-conn 0.2.0");
     return 0;
+  }
+  if (first === "-U" || first === "--update" || first === "update") {
+    return runUpdate();
   }
   if (first === "create" || first === "host") {
     return runHost(args.slice(1));
