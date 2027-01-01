@@ -1,17 +1,17 @@
 {
   "name": "ani-conn",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Watch anime together with ani-cli and mpv, synced over OpenTunnel",
   "type": "module",
   "license": "MIT",
   "author": "Shounak Paul",
-  "homepage": "https://github.com/shounakpaul/ani-conn",
+  "homepage": "https://github.com/shounakpaul/ani-conn-cli",
   "repository": {
     "type": "git",
-    "url": "https://github.com/shounakpaul/ani-conn.git"
+    "url": "https://github.com/shounakpaul/ani-conn-cli.git"
   },
   "bugs": {
-    "url": "https://github.com/shounakpaul/ani-conn/issues"
+    "url": "https://github.com/shounakpaul/ani-conn-cli/issues"
   },
   "keywords": [
     "anime",
